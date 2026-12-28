@@ -9,13 +9,14 @@ const csp = [
   "font-src 'self' https://fonts.gstatic.com",
   "frame-src 'self' https://checkout.paystack.com https://standard.paystack.co https://maps.google.com https://www.google.com",
   "object-src 'none'",
+  // Who may show this site in a frame. Replaces X-Frame-Options, which cannot name a second site.
+  "frame-ancestors 'self' https://www.deusxlab.com https://deusxlab.com",
   "base-uri 'self'",
   "form-action 'self'",
 ].join("; ");
 
 const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
-  { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Content-Security-Policy", value: csp },
